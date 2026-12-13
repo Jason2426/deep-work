@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Deep Focus Workshop — Behaviour Design</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #fafafa;
+      --border: #e5e5e3;
+      --header-border: rgba(8, 7, 8, 0.08);
+      --text: #080708;
+      --text-secondary: #1c1b1d;
+      --text-muted: #5c5a5f;
+      --pill-active-bg: #080708;
+      --pill-active-text: #ffffff;
+      --accent-blue: #3772ff;
+      --accent-red: #df2935;
+      --accent-yellow: #fdca40;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'IBM Plex Mono', monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Navigation */
+    header {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 28px 24px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      border-bottom: 1px solid var(--header-border);
+    }
+
+    .nav-links {
+      display: flex;
+      justify-content: center;
+      gap: 28px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: inherit;
+      transition: color 0.2s, border-color 0.2s;
+      padding-bottom: 4px;
+      border-bottom: 1.5px solid transparent;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .nav-links a.active {
+      color: var(--text);
+      font-weight: 500;
+      border-bottom-color: var(--accent-blue);
+    }
+
+    /* Main container */
+    main {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 48px 24px 96px;
+    }
+
+    .workshop-home {
+      max-width: 780px;
+    }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-blue);
+      font-weight: 500;
+      margin-bottom: 14px;
+      display: block;
+    }
+
+    .workshop-home h1 {
+      font-size: clamp(28px, 4vw, 42px);
+      font-weight: 600;
+      line-height: 1.22;
+      letter-spacing: -0.02em;
+      margin-bottom: 20px;
+      color: var(--text);
+    }
+
+    .workshop-home p.subtitle {
+      font-size: 17px;
+      color: var(--text-muted);
+      margin-bottom: 36px;
+      max-width: 640px;
+    }
+
+    .placeholder-box {
+      background: var(--surface);
+      border: 1.5px dotted #c9c7c1;
+      border-left: 3.5px solid var(--accent-yellow);
+      border-radius: 12px;
+      padding: 40px 32px;
+      margin-bottom: 28px;
+    }
+
+    .placeholder-box h2 {
+      font-size: 20px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+
+    .placeholder-box p {
+      font-size: 15px;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+      max-width: 560px;
+    }
+
+    .secondary-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--pill-active-bg);
+      color: var(--pill-active-text);
+      text-decoration: none;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 11px 18px;
+      border-radius: 6px;
+      transition: opacity 0.2s;
+    }
+
+    .secondary-btn:hover {
+      opacity: 0.85;
+    }
+
+    @media (max-width: 720px) {
+      .nav-links {
+        gap: 18px;
+        font-size: 11px;
+      }
+      .placeholder-box {
+        padding: 28px 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav class="nav-links" aria-label="Hoofdnavigatie">
+      <a href="home.html" class="active">Workshop Tool</a>
+      <a href="principes.html">Principes</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="workshop-home">
+      <span class="eyebrow">Behaviour Design — Workshop</span>
+      <h1>Deep Focus Workshop</h1>
+      <p class="subtitle">Van theorie naar direct ervaren: stel jouw focusblok in, schakel afleiding uit en kom sneller in een flow state.</p>
+
+      <div class="placeholder-box">
+        <h2>Workshop-onderdeel komt hier</h2>
+        <p>Deze ruimte is gereserveerd voor de interactieve workshop-tool. Ondertussen kun je alle 6 achterliggende principes en takeaways bekijken op de principes-pagina.</p>
+        <a href="principes.html" class="secondary-btn">Bekijk de 6 principes →</a>
+      </div>
+    </section>
+  </main>
+
+</body>
+</html>

@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Principles of Deep Focus — Behaviour Design Chunk</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #ffffff;
+      --surface-subtle: #f7f7f5;
+      --border: #c8c6c0;
+      --border-strong: #9e9b93;
+      --header-border: rgba(8, 7, 8, 0.1);
+      --text: #080708;
+      --text-secondary: #1c1b1d;
+      --text-muted: #555358;
+      --cream: #ffffff;
+      --callout-bg: #f3f7ff;
+      --callout-border: #b4ccff;
+      --callout-text: #080708;
+      --callout-icon: #3772ff;
+      --pill-active-bg: #080708;
+      --pill-active-text: #ffffff;
+      --back-btn-bg: #080708;
+      --back-btn-text: #ffffff;
+      --accent-blue: #3772ff;
+      --accent-red: #df2935;
+      --accent-yellow: #fdca40;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'IBM Plex Mono', monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Navigation */
+    header {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 28px 24px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      border-bottom: 1px solid var(--header-border);
+    }
+
+    .nav-links {
+      display: flex;
+      justify-content: center;
+      gap: 28px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: inherit;
+      transition: color 0.2s, border-color 0.2s;
+      padding-bottom: 4px;
+      border-bottom: 1.5px solid transparent;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .nav-links a.active {
+      color: var(--text);
+      font-weight: 500;
+      border-bottom-color: var(--accent-blue);
+    }
+
+    /* Main container */
+    main {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 48px 24px 96px;
+    }
+
+    /* Views */
+    .view {
+      display: none;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .view.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Hero */
+    .hero {
+      max-width: 760px;
+      margin-bottom: 36px;
+    }
+
+    .callout {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      background: var(--callout-bg);
+      border: 1px solid var(--callout-border);
+      border-left: 3.5px solid var(--accent-blue);
+      border-radius: 8px;
+      padding: 16px 20px;
+      font-size: 14px;
+      color: var(--callout-text);
+    }
+
+    .callout-icon {
+      color: var(--callout-icon);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+      gap: 28px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--card-accent, var(--text));
+      box-shadow: 0 12px 26px color-mix(in srgb, var(--card-accent, #080708) 22%, transparent);
+    }
+
+    .card-visual {
+      height: 220px;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      border-bottom: 1.5px solid var(--border);
+    }
+
+    .card-body {
+      padding: 26px 26px 30px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .card-tag::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--card-accent, var(--accent-blue));
+      flex-shrink: 0;
+    }
+
+    .card-title {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      margin-bottom: 12px;
+      color: var(--text);
+    }
+
+    .card-desc {
+      font-size: 15px;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    /* Detail View */
+    .detail-banner {
+      border-radius: 14px;
+      padding: 36px 40px 48px;
+      margin-bottom: 48px;
+      position: relative;
+      border: 1.5px solid var(--border-strong);
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--back-btn-bg);
+      color: var(--back-btn-text);
+      border: none;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 10px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-bottom: 32px;
+      transition: opacity 0.2s;
+    }
+
+    .back-btn:hover {
+      opacity: 0.85;
+    }
+
+    .detail-banner-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      align-items: center;
+      gap: 32px;
+    }
+
+    .detail-banner h2 {
+      font-size: clamp(32px, 5vw, 52px);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+    }
+
+    .detail-banner-art {
+      display: flex;
+      justify-content: center;
+    }
+
+    .detail-content {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    .detail-lead {
+      font-size: clamp(20px, 2.5vw, 26px);
+      line-height: 1.45;
+      color: var(--text);
+      margin-bottom: 36px;
+      font-weight: 400;
+    }
+
+    .note-box {
+      background: #fff4c2;
+      border: 1.5px solid #e5b833;
+      border-left: 4px solid #c99608;
+      border-radius: 10px;
+      margin-bottom: 48px;
+    }
+
+    .note-header {
+      padding: 10px 20px;
+      border-bottom: 1.5px solid rgba(138, 102, 4, 0.22);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #4a3700;
+      background: rgba(253, 202, 64, 0.35);
+      border-radius: 8px 8px 0 0;
+    }
+
+    .note-body {
+      padding: 18px 20px;
+      font-size: 15.5px;
+      font-weight: 500;
+      color: #080708;
+      line-height: 1.6;
+    }
+
+    .section-heading {
+      font-size: 26px;
+      font-weight: 700;
+      margin-bottom: 24px;
+      letter-spacing: -0.01em;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .takeaways-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+      margin-bottom: 56px;
+      align-items: stretch;
+    }
+
+    .takeaway-item {
+      border: 1.5px dotted #8f8c84;
+      border-radius: 10px;
+      padding: 20px;
+      background: var(--surface-subtle);
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.2s, background-color 0.2s;
+    }
+
+    .takeaway-item:hover {
+      border-color: var(--accent-blue);
+      background: #ffffff;
+    }
+
+    .takeaway-num {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--accent-blue);
+      font-weight: 500;
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .takeaway-item p {
+      font-size: 15px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    .origins-box {
+      margin-bottom: 48px;
+    }
+
+    .origins-box p {
+      font-size: 16px;
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+
+    .workshop-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-left: 4px solid var(--accent-red);
+      border-radius: 8px;
+      padding: 22px 24px;
+    }
+
+    .workshop-card span {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .workshop-card p {
+      font-size: 15px;
+      color: var(--text);
+    }
+
+    @media (max-width: 860px) {
+      .takeaways-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .nav-links {
+        gap: 18px;
+        font-size: 11px;
+      }
+      .detail-banner-grid {
+        grid-template-columns: 1fr;
+      }
+      .detail-banner {
+        padding: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav class="nav-links" aria-label="Hoofdnavigatie">
+      <a href="home.html">Workshop Tool</a>
+      <a href="principes.html" class="active">Principes</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- PRINCIPES OVERZICHT -->
+    <section id="principles-view" class="view active">
+      <div class="hero">
+        <div class="callout">
+          <svg class="callout-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>
+          </svg>
+          <div>
+            <strong>Verdieping Chunk:</strong> Gebaseerd op <em>Deep Work</em> (Cal Newport), Flow-theorie, McKinsey's <em>Meaning Quotient</em> en <em>Harvard Business Review</em>. Klik op een kaart voor takeaways en toepassing.
+          </div>
+        </div>
+      </div>
+
+      <div class="grid" id="cards-grid"></div>
+    </section>
+
+    <!-- DETAIL VIEW -->
+    <section id="detail-view" class="view">
+      <div class="detail-banner" id="detail-banner">
+        <button class="back-btn" onclick="showOverview()">← Terug naar principes</button>
+        <div class="detail-banner-grid">
+          <h2 id="detail-title"></h2>
+          <div class="detail-banner-art" id="detail-art"></div>
+        </div>
+      </div>
+
+      <div class="detail-content">
+        <p class="detail-lead" id="detail-lead"></p>
+
+        <div class="note-box">
+          <div class="note-header">Inzicht</div>
+          <div class="note-body" id="detail-note"></div>
+        </div>
+
+        <h3 class="section-heading">Takeaways</h3>
+        <div class="takeaways-grid" id="detail-takeaways"></div>
+
+        <div class="origins-box">
+          <h3 class="section-heading">Bronnen</h3>
+          <p id="detail-origins"></p>
+        </div>
+
+        <div class="workshop-card">
+          <span>Toepassing voor studenten / Workshop</span>
+          <p id="detail-workshop"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const principles = [
+      {
+        id: 'challenge-skill',
+        category: 'flow',
+        tag: 'Flow State • Voorwaarde 1',
+        title: 'Challenge vs. Skill',
+        color: '#4c7eff',
+        accent: '#3772ff',
+        bannerText: '#ffffff',
+        svgStroke: '#ffffff',
+        svgAccent: '#080708',
+        shortDesc: 'Flow ontstaat alleen wanneer een taak net moeilijk genoeg is om je scherp te houden, zonder dat hij je blokkeert.',
+        lead: 'Flow ontstaat alleen op het snijvlak waar een uitdaging je vaardigheden net oprekt: te makkelijk leidt tot verveling, te vaag of te moeilijk leidt tot uitstelgedrag.',
+        note: 'In de praktijk grijpen studenten bij zowel verveling als onzekerheid direct naar hun telefoon voor snelle dopamine.',
+        takeaways: [
+          'Is een schooltaak te saai of routinematig? Voeg een strakke tijdslimiet toe om de uitdaging te verhogen.',
+          'Voelt een opdracht te groot of intimiderend? Hak hem op in kleinere deelstappen zodat de drempel verdwijnt.',
+          'In echte flow verdwijnt zelfbewustzijn en tijdsbesef: 2 uur werk voelt als 15 minuten.'
+        ],
+        origins: 'Gebaseerd op het flow-onderzoek van psycholoog Mihaly Csikszentmihalyi, die aantoonde dat optimale focus ligt in het smalle kanaal tussen Anxiety (te hoge uitdaging) en Boredom (te lage uitdaging).',
+        workshop: 'Laat studenten een taak waar ze tegenop zien terugbrengen tot een behapbare deelstap voor 15 minuten.',
+        svg: `<svg width="144" height="144" viewBox="0 0 144 144" fill="none">
+                <line x1="24" y1="112" x2="120" y2="32" stroke="rgba(255,255,255,0.45)" stroke-width="2" stroke-dasharray="4 4"/>
+                <rect x="30" y="78" width="28" height="28" rx="6" fill="rgba(255,255,255,0.32)"/>
+                <rect x="86" y="24" width="28" height="28" rx="6" fill="rgba(255,255,255,0.32)"/>
+                <circle cx="72" cy="72" r="22" fill="#ffffff"/>
+                <path d="M65 72L70 77L80 67" stroke="#4c7eff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>`
+      },
+      {
+        id: 'proximal-goals',
+        category: 'flow',
+        tag: 'Flow State • Voorwaarde 2 & 3',
+        title: 'Clear Proximal Goals',
+        color: '#e64953',
+        accent: '#df2935',
+        bannerText: '#ffffff',
+        svgStroke: '#ffffff',
+        svgAccent: '#080708',
+        shortDesc: 'Vage doelen veroorzaken afleiding. Je brein heeft een concreet doel voor de komende 20 minuten en directe feedback nodig.',
+        lead: 'Je brein raakt pas gefocust wanneer je exact weet wat je de komende 20 minuten gaat opleveren en direct ziet of het werkt.',
+        note: 'Zeggen "ik ga vandaag aan mijn portfolio werken" is te vaag; "ik schrijf nu eerst blok 1 van deze competentie" activeert focus.',
+        takeaways: [
+          'Formuleer voor elk werkblok een meetbaar micro-doel dat binnen 20 tot 30 minuten af te ronden is.',
+          'Zoek snelle feedbackloops op: schets, test of schrijf direct een ruwe versie in plaats van eindeloos voor te bereiden.',
+          'Directe zichtbare voortgang houdt je motivatie vast zonder dat je wilskracht hoeft te verbranden.'
+        ],
+        origins: 'Afkomstig uit de drie voorwaarden voor Flow State (Clear Proximal Goals & Immediate Feedback), vergelijkbaar met waarom gamen en coderen direct aandacht vasthouden.',
+        workshop: 'Laat deelnemers vooraf op een kaartje invullen: "Na deze 15 minuten ligt er concreet..."',
+        svg: `<svg width="144" height="144" viewBox="0 0 144 144" fill="none">
+                <circle cx="66" cy="78" r="42" stroke="#ffffff" stroke-width="4" opacity="0.45"/>
+                <circle cx="66" cy="78" r="26" stroke="#ffffff" stroke-width="4" opacity="0.75"/>
+                <circle cx="66" cy="78" r="10" fill="#ffffff"/>
+              </svg>`
+      },
+      {
+        id: 'deep-block',
+        category: 'structuur',
+        tag: 'HBR Methodiek • Time-Blocking',
+        title: 'Het 60–90 Min Deep Block',
+        color: '#ffd45e',
+        accent: '#fdca40',
+        bannerText: '#080708',
+        svgStroke: '#080708',
+        svgAccent: '#ffd45e',
+        shortDesc: 'Diepe focus ontstaat niet in losse kwartiertjes tussendoor. Isoleer een taak in een vast tijdblok met een startritueel.',
+        lead: 'Flow en diep denkwerk ontstaan niet in kleine kwartiertjes, maar in afgebakende blokken van 60 tot 90 minuten met een vast start en of sluitritueel',
+        note: 'Net zoals sporters een warming-up hebben, helpt een vaste Pre-Performance Routine je brein om te schakelen van shallow naar deep work.',
+        takeaways: [
+          'Plan je zwaarste ontwerp- of denkwerk op het moment dat je brein het frist is, in blokken van minimaal 60 minuten.',
+          'Gebruik een vast startritueel (kop water pakken, timer zetten, een micro-doel kiezen) om direct in de focusmodus te komen.',
+          'Baken ook een eindtijd af (Shutdown Ritual) zodat je je werkdag mentaal afsluit en echt herstelt.'
+        ],
+        origins: 'Gebaseerd op Harvard Business Review-onderzoek naar productiviteitsblokken en Cal Newport’s principe "Work Deeply" uit het boek Deep Work.',
+        workshop: 'De groep doet live een verkort Deep Block van 12 minuten inclusief een gezamenlijk startritueel van 30 seconden.',
+        svg: `<svg width="144" height="144" viewBox="0 0 144 144" fill="none">
+                <circle cx="72" cy="74" r="44" stroke="#080708" stroke-width="4.5"/>
+                <path d="M72 74L72 44" stroke="#080708" stroke-width="4.5" stroke-linecap="round"/>
+                <path d="M72 74L94 60" stroke="#080708" stroke-width="4.5" stroke-linecap="round"/>
+                <line x1="60" y1="22" x2="84" y2="22" stroke="#080708" stroke-width="4.5" stroke-linecap="round"/>
+                <line x1="72" y1="22" x2="72" y2="30" stroke="#080708" stroke-width="4.5" stroke-linecap="round"/>
+                <circle cx="72" cy="74" r="5" fill="#ffd45e" stroke="#080708" stroke-width="2.5"/>
+              </svg>`
+      },
+      {
+        id: 'zero-distraction',
+        category: 'afleiding',
+        tag: 'HBR & Deep Work • Frictie',
+        title: 'Zero-Distraction & Frictie',
+        color: '#28272a',
+        accent: '#080708',
+        bannerText: '#ffffff',
+        svgStroke: '#ffffff',
+        svgAccent: '#28272a',
+        shortDesc: 'Elke notificatie kost je brein ruim 20 minuten om weer op volle focus te komen. Alleen fysieke frictie werkt echt.',
+        lead: 'Elke onderbreking kost je brein gemiddeld twintig minuten om terug te keren naar volledige focus; wilskracht alleen is niet genoeg tegen afleiding.',
+        note: 'Je telefoon op "Niet storen" zetten maar naast je laptop laten liggen blijft mentale aandacht opeisen.',
+        takeaways: [
+          'Vergroot de fysieke frictie van afleiding: leg je telefoon in je tas, een andere kamer of schakel \'s avonds de router uit.',
+          'Zet alle meldingen uit tijdens een werkblok zodat je niet continu wisselt tussen taken (context switching).',
+          'Maak gefocust werken de weg van de minste weerstand door je werkomgeving vooraf op te ruimen.'
+        ],
+        origins: 'Onderbouwd door Harvard Business Review (Digitale Hygiene), Cal Newport’s analyse van versnipperde aandacht en gedragsprincipes rondom frictie.',
+        workshop: 'Iedereen legt tijdens de oefening zijn telefoon fysiek buiten handbereik aan de rand van de tafel of in de tas.',
+        svg: `<svg width="144" height="144" viewBox="0 0 144 144" fill="none">
+                <rect x="46" y="28" width="52" height="88" rx="10" stroke="#ffffff" stroke-width="4" opacity="0.55"/>
+                <line x1="62" y1="102" x2="82" y2="102" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" opacity="0.55"/>
+                <line x1="34" y1="34" x2="110" y2="110" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
+                <line x1="110" y1="34" x2="34" y2="110" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
+              </svg>`
+      },
+      {
+        id: 'embrace-boredom',
+        category: 'afleiding',
+        tag: 'Cal Newport • Regel 2 & 3',
+        title: 'Embrace Boredom',
+        color: '#6390ff',
+        accent: '#3772ff',
+        bannerText: '#ffffff',
+        svgStroke: '#ffffff',
+        svgAccent: '#6390ff',
+        shortDesc: 'Als je bij elk wachtmoment naar je telefoon grijpt, train je je brein om niet meer zonder prikkels te kunnen.',
+        lead: 'Concentratie is een spier: als je bij elk klein moment van verveling meteen je telefoon pakt, verliest je brein het vermogen om langdurig te focussen.',
+        note: 'Afleiding wordt vaak niet veroorzaakt door wat je moet doen, maar door de reflex om elk saai moment direct op te vullen.',
+        takeaways: [
+          'Plan niet alleen blokken zonder internet of afleiding, maar ook vaste momenten waarop je wel op je telefoon mag.',
+          'Train jezelf om even niets te doen (in de trein of wachtrij) zonder direct prikkels op te zoeken.',
+          'Kies je digitale tools bewust op basis van of ze echt waarde toevoegen aan je doelen, in plaats van uit gewoonte te scrollen.'
+        ],
+        origins: 'Kernprincipe uit Cal Newport’s boek Deep Work (Embrace Boredom & bewust omgaan met sociale media en afleiding).',
+        workshop: 'Bespreek na de focus-sprint wie na een paar minuten al de neiging voelde om naar zijn telefoon te grijpen.',
+        svg: `<svg width="144" height="144" viewBox="0 0 144 144" fill="none">
+                <path d="M24 84C36 74 48 74 60 84C72 94 84 94 96 84C105 76 113 76 120 82" stroke="rgba(255,255,255,0.45)" stroke-width="3.5" stroke-linecap="round"/>
+                <path d="M24 102C36 92 48 92 60 102C72 112 84 112 96 102C105 94 113 94 120 100" stroke="rgba(255,255,255,0.28)" stroke-width="3.5" stroke-linecap="round"/>
+                <circle cx="72" cy="48" r="18" stroke="#ffffff" stroke-width="4"/>
+                <line x1="65" y1="46" x2="69" y2="46" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+                <line x1="75" y1="46" x2="79" y2="46" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+                <line x1="66" y1="55" x2="78" y2="55" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+              </svg>`
+      },
+      {
+        id: 'meaning-quotient',
+        category: 'flow',
+        tag: 'McKinsey • Motivatie & Eigenaarschap',
+        title: 'Meaning Quotient (MQ)',
+        color: '#f0545e',
+        accent: '#df2935',
+        bannerText: '#ffffff',
+        svgStroke: '#ffffff',
+        svgAccent: '#f0545e',
+        shortDesc: 'Wie ergens zelf eigenaarschap over voelt en het nut ziet, werkt tot vijf keer productiever.',
+        lead: 'Wanneer een taak voelt als een verplicht vinkje lekt je energie weg naar afleiding; zodra je er zelf eigenaarschap en betekenis in ziet, schiet je focus omhoog.',
+        note: 'Uit onderzoek blijkt dat mensen veel meer betrokken zijn bij een doel als ze er zelf invloed op hebben gehad (het "loterijbriefje"-effect).',
+        takeaways: [
+          'Koppel een schoolopdracht aan je eigen ontwikkeling of portfolio in plaats van alleen aan een cijfer.',
+          'Bepaal zelf je eigen aanpak en subdoelen binnen een opdracht: autonomie verhoogt directe betrokkenheid.',
+          'Vier kleine tussentijdse mijlpalen direct in plaats van maanden te wachten op een eindbeoordeling.'
+        ],
+        origins: 'Gebaseerd op McKinsey-onderzoek naar de Meaning Quotient (MQ) naast IQ en EQ voor piekprestaties en flow.',
+        workshop: 'Laat studenten zelf kiezen welke taak zij tijdens de workshop aanpakken en welk mini-doel zij zichzelf stellen.',
+        svg: `<svg width="144" height="144" viewBox="0 0 144 144" fill="none">
+                <circle cx="72" cy="72" r="44" stroke="#ffffff" stroke-width="4"/>
+                <polygon points="72,38 82,64 106,72 82,80 72,106 62,80 38,72 62,64" fill="#ffffff"/>
+                <circle cx="72" cy="72" r="5" fill="#f0545e"/>
+              </svg>`
+      }
+    ];
+
+    const grid = document.getElementById('cards-grid');
+
+    function renderCards() {
+      grid.innerHTML = '';
+      principles.forEach(item => {
+        const card = document.createElement('article');
+        card.className = 'card';
+        card.style.setProperty('--card-accent', item.accent);
+        card.onclick = () => openDetail(item.id);
+        card.innerHTML = `
+          <div class="card-visual" style="background-color: ${item.color};">
+            ${item.svg}
+          </div>
+          <div class="card-body">
+            <span class="card-tag" style="--card-accent: ${item.accent};">${item.tag}</span>
+            <h3 class="card-title">${item.title}</h3>
+            <p class="card-desc">${item.shortDesc}</p>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function openDetail(id) {
+      const item = principles.find(p => p.id === id);
+      if (!item) return;
+
+      const banner = document.getElementById('detail-banner');
+      const titleEl = document.getElementById('detail-title');
+      banner.style.backgroundColor = item.color;
+      titleEl.style.color = item.bannerText;
+      titleEl.textContent = item.title;
+      document.getElementById('detail-art').innerHTML = item.svg;
+      document.getElementById('detail-lead').textContent = item.lead;
+      document.getElementById('detail-note').textContent = item.note;
+      document.getElementById('detail-origins').textContent = item.origins;
+      document.getElementById('detail-workshop').textContent = item.workshop;
+
+      const takeawaysContainer = document.getElementById('detail-takeaways');
+      takeawaysContainer.innerHTML = item.takeaways.map((text, index) => `
+        <div class="takeaway-item">
+          <span class="takeaway-num">0${index + 1}</span>
+          <p>${text}</p>
+        </div>
+      `).join('');
+
+      document.getElementById('principles-view').classList.remove('active');
+      document.getElementById('detail-view').classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function showOverview() {
+      document.getElementById('detail-view').classList.remove('active');
+      document.getElementById('principles-view').classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    renderCards();
+  </script>
+</body>
+</html>
