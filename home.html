@@ -115,7 +115,7 @@
 
     .hero {
       max-width: 760px;
-      margin-bottom: 28px;
+      margin-bottom: 36px;
     }
 
     h1 {
@@ -130,40 +130,6 @@
       font-size: 18px;
       color: var(--text-muted);
       line-height: 1.65;
-    }
-
-    .filter-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 32px;
-    }
-
-    .filter-btn {
-      background: rgba(255, 255, 255, 0.35);
-      border: 1.5px solid var(--border);
-      color: var(--text-secondary);
-      font-family: var(--font-mono);
-      font-size: 11.5px;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      padding: 9px 15px;
-      border-radius: 999px;
-      cursor: pointer;
-      transition: all 0.18s ease;
-    }
-
-    .filter-btn:hover {
-      color: var(--text);
-      border-color: var(--text);
-      background: rgba(255, 255, 255, 0.55);
-    }
-
-    .filter-btn.active {
-      background: var(--text);
-      border-color: var(--text);
-      color: #ffffff;
-      font-weight: 500;
     }
 
     .cases-grid {
@@ -188,10 +154,6 @@
     .case-card:hover {
       border-color: var(--text);
       background: rgba(255, 255, 255, 0.25);
-    }
-
-    .case-card.hidden {
-      display: none;
     }
 
     .case-card h2 {
@@ -289,18 +251,11 @@
   <main>
     <div class="hero">
       <h1>Workshop casussen</h1>
-      <p>Herkenbare situaties uit de praktijk. Kijk samen welke principes helpen om een rommelige workflow om te buigen naar deep work en of flowstate.</p>
-    </div>
-
-    <div class="filter-bar" role="group" aria-label="Filter casussen">
-      <button class="filter-btn active" onclick="filterCases('all', this)">Alle 12 casussen</button>
-      <button class="filter-btn" onclick="filterCases('afleiding', this)">Afleiding en meldingen</button>
-      <button class="filter-btn" onclick="filterCases('starten', this)">Starten en uitstellen</button>
-      <button class="filter-btn" onclick="filterCases('ritme', this)">Ritme en motivatie</button>
+      <p>Herkenbare situaties uit de praktijk. Kijk samen welke principes helpen om een rommelige workflow om te buigen naar deep work of flowstate.</p>
     </div>
 
     <div class="cases-grid">
-      <article class="case-card" data-group="afleiding">
+      <article class="case-card">
         <div>
           <h2>Te veel tabbladen en Snap tussendoor</h2>
           <p>Sanne gaat zitten om aan haar ontwerp te werken. Haar telefoon ligt op tafel, meldingen staan aan en om de paar minuten opent ze Snapchat of een nieuw tabblad om even te kijken wat er speelt. Na anderhalf uur is ze moe, maar met haar ontwerp is ze amper verder gekomen.</p>
@@ -314,7 +269,7 @@
         </div>
       </article>
 
-      <article class="case-card" data-group="starten">
+      <article class="case-card">
         <div>
           <h2>Geen idee waar ik moet beginnen</h2>
           <p>Mark moet een onderzoeksverslag schrijven. Omdat het onderwerp breed en vaag voelt, weet hij niet waar hij moet beginnen. Hij opent steeds nieuwe artikelen en YouTube-video's om zich in te lezen, maar heeft na een uur nog geen enkele zin geschreven.</p>
@@ -323,12 +278,12 @@
           <button class="reveal-btn" onclick="toggleMatch('m2', this)">Toon passende principes</button>
           <div class="match-box" id="m2">
             <strong>Clear Proximal Goals &amp; Challenge vs. Skill</strong>
-            Door het verslag op te knippen in een concreet doel voor de komende 20 minuten, zoals alleen drie tussenkopjes uitschrijven, verdwijnt de blokkade en ziet hij meteen voortgang.
+            Door het verslag op te delen in concrete doelen voor de komende 20 minuten, zoals alleen drie tussenkopjes uitschrijven, verdwijnt de blokkade en ziet hij meteen voortgang.
           </div>
         </div>
       </article>
 
-      <article class="case-card" data-group="ritme">
+      <article class="case-card">
         <div>
           <h2>Even snel TikTok als het stroef loopt</h2>
           <p>Noah ziet een groepsverslag als een verplicht vinkje dat gewoon moet gebeuren. Zodra hij even moet nadenken over een lastige alinea, pakt hij automatisch TikTok om zijn hoofd leeg te maken en blijft hij daar hangen.</p>
@@ -342,7 +297,7 @@
         </div>
       </article>
 
-      <article class="case-card" data-group="ritme starten">
+      <article class="case-card">
         <div>
           <h2>Saaie klusjes steeds vooruitschuiven</h2>
           <p>Lisa heeft een lijstje met simpele, herhalende taken zoals bestanden hernoemen, mailtjes beantwoorden en exports klaarzetten. Omdat het saai is en makkelijk voelt, schuift ze het steeds voor zich uit tot tussen andere afspraken in, waardoor het blijft liggen.</p>
@@ -356,7 +311,7 @@
         </div>
       </article>
 
-      <article class="case-card" data-group="starten ritme">
+      <article class="case-card">
         <div>
           <h2>De perfectionist</h2>
           <p>Tessa is al twee uur bezig met het uitlijnen van een paar kaarten in Figma en het perfectioneren van een openingszin. Omdat ze het meteen tot in de puntjes wil hebben, loopt ze vast op kleine details en komt ze niet toe aan de rest van haar opdracht.</p>
@@ -370,7 +325,7 @@
         </div>
       </article>
 
-      <article class="case-card" data-group="afleiding">
+      <article class="case-card">
         <div>
           <h2>Meteen reageren op appjes en Teams</h2>
           <p>Daan wil aan zijn project werken, maar zodra Teams aanstaat of er een bericht in de groepsapp of op Instagram binnenkomt, reageert hij meteen. Zo vliegt de ochtend voorbij aan losse reacties en merkt hij pas aan het eind van de dag dat zijn eigen werk nauwelijks is opgeschoten.</p>
@@ -384,7 +339,7 @@
         </div>
       </article>
 
-      <article class="case-card" data-group="afleiding starten">
+      <article class="case-card">
         <div>
           <h2>Verdwalen in links en bronnen</h2>
           <p>Joris zoekt een paar voorbeelden voor zijn opdracht, klikt door van artikel naar artikel en belandt via een linkje op een heel ander onderwerp. Een uur later weet hij niet meer precies wat hij eigenlijk zocht en is hij nog niet begonnen met uitwerken.</p>
@@ -398,7 +353,7 @@
         </div>
       </article>
 
-      <article class="case-card" data-group="ritme">
+      <article class="case-card">
         <div>
           <h2>Avondwerk zonder eindtijd</h2>
           <p>Nina komt overdag moeilijk op gang en besluit het 's avonds in te halen. Omdat er geen vaste eindtijd is en ze al moe is, blijft ze tot laat half aan het werk zonder echt vooruit te komen en zonder echte rust.</p>
@@ -412,7 +367,7 @@
         </div>
       </article>
 
-      <article class="case-card" data-group="afleiding ritme">
+      <article class="case-card">
         <div>
           <h2>Steeds het scherm ontgrendelen bij wachten</h2>
           <p>Bram zet een export of render klaar en pakt in die paar seconden wachttijd direct zijn telefoon. Voor hij het weet zit hij op Reddit of YouTube Shorts en vergeet hij om meteen verder te gaan zodra het scherm klaar is.</p>
@@ -426,7 +381,7 @@
         </div>
       </article>
 
-      <article class="case-card" data-group="starten">
+      <article class="case-card">
         <div>
           <h2>Alles voor me uitschuiven tot de deadline</h2>
           <p>Lotte heeft nog twee weken voor een opdracht en denkt steeds dat ze genoeg tijd heeft. Omdat ze pas op het laatste moment begint, raakt ze onder tijdsdruk en wordt het haastwerk in plaats van een rustig opgebouwd resultaat.</p>
@@ -440,7 +395,7 @@
         </div>
       </article>
 
-      <article class="case-card" data-group="ritme">
+      <article class="case-card">
         <div>
           <h2>Geen idee waarom ik dit eigenlijk doe</h2>
           <p>Koen zit aan een theoretisch onderdeel dat hem op papier weinig zegt. Omdat het voelt als een losse schoolopdracht zonder nut, dwaalt zijn hoofd steeds af en heeft hij geen zin om door te zetten.</p>
@@ -454,7 +409,7 @@
         </div>
       </article>
 
-      <article class="case-card" data-group="afleiding starten">
+      <article class="case-card">
         <div>
           <h2>Muziek en video's zoeken voor ik start</h2>
           <p>Rens wil geconcentreerd gaan werken, maar begint met het zoeken naar de juiste playlist of podcast. Na twintig minuten wisselen van nummers en podcasts is de energie om te starten al half weggezakt.</p>
@@ -475,17 +430,6 @@
       const box = document.getElementById(id);
       const isOpen = box.classList.toggle('open');
       btn.textContent = isOpen ? 'Verberg principes' : 'Toon passende principes';
-    }
-
-    function filterCases(group, btn) {
-      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-
-      document.querySelectorAll('.case-card').forEach(card => {
-        const groups = card.getAttribute('data-group').split(' ');
-        const show = group === 'all' || groups.includes(group);
-        card.classList.toggle('hidden', !show);
-      });
     }
   </script>
 </body>
