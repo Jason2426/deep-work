@@ -47,7 +47,7 @@
       min-height: 100vh;
     }
 
-    /* Blauwe halve ovalen op de achtergrond met zachte blur */
+    /* Halve ovalen op de achtergrond met zachte blur */
     .aura-bg {
       position: fixed;
       inset: 0;
@@ -60,6 +60,10 @@
       width: 100%;
       height: 100%;
       display: block;
+    }
+
+    .aura-svg stop {
+      transition: stop-color 0.28s ease;
     }
 
     .aura-blur-veil {
@@ -533,19 +537,19 @@
   <div class="aura-bg" aria-hidden="true">
     <svg class="aura-svg" viewBox="0 0 1440 900" preserveAspectRatio="none">
       <defs>
-        <filter id="blueSoftBlur" x="-25%" y="-25%" width="150%" height="150%">
+        <filter id="auraSoftBlur" x="-25%" y="-25%" width="150%" height="150%">
           <feGaussianBlur stdDeviation="42" />
         </filter>
-        <linearGradient id="blueHalfOvalGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-          <stop offset="0%" stop-color="#005aff" stop-opacity="0.10" />
-          <stop offset="55%" stop-color="#005aff" stop-opacity="0.32" />
-          <stop offset="100%" stop-color="#005aff" stop-opacity="0.42" />
+        <linearGradient id="auraHalfOvalGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop id="auraStopTop" offset="0%" stop-color="#005aff" stop-opacity="0.10" />
+          <stop id="auraStopMid" offset="55%" stop-color="#005aff" stop-opacity="0.32" />
+          <stop id="auraStopBottom" offset="100%" stop-color="#005aff" stop-opacity="0.42" />
         </linearGradient>
       </defs>
 
-      <path d="M 110 250 C 110 75, 1330 75, 1330 250 Z" fill="url(#blueHalfOvalGrad)" filter="url(#blueSoftBlur)" />
-      <path d="M 20 535 C 20 355, 1420 355, 1420 535 Z" fill="url(#blueHalfOvalGrad)" filter="url(#blueSoftBlur)" />
-      <path d="M 60 825 C 60 650, 1380 650, 1380 825 Z" fill="url(#blueHalfOvalGrad)" filter="url(#blueSoftBlur)" />
+      <path d="M 110 250 C 110 75, 1330 75, 1330 250 Z" fill="url(#auraHalfOvalGrad)" filter="url(#auraSoftBlur)" />
+      <path d="M 20 535 C 20 355, 1420 355, 1420 535 Z" fill="url(#auraHalfOvalGrad)" filter="url(#auraSoftBlur)" />
+      <path d="M 60 825 C 60 650, 1380 650, 1380 825 Z" fill="url(#auraHalfOvalGrad)" filter="url(#auraSoftBlur)" />
     </svg>
     <div class="aura-blur-veil"></div>
   </div>
@@ -564,7 +568,7 @@
     <section id="principles-view" class="view active">
       <div class="overview-container">
         <div class="hero">
-          <h1>Principes voor focus & flow</h1>
+          <h1>Principes voor focus en flow</h1>
           <p>Afkomstig uit gedragsonderzoek, boeken en artikelen over deep work en flowstate. Bekijk de principes, klik door voor voorbeelden uit de praktijk en de bronnen.</p>
         </div>
 
@@ -724,7 +728,7 @@
         bannerText: '#ffffff',
         shortDesc: 'Elke notificatie kost je brein ruim 20 minuten om weer op volle focus te komen. Alleen fysieke frictie werkt echt.',
         lead: 'Elke onderbreking kost je brein gemiddeld twintig minuten om weer op volle focus te komen; alleen op wilskracht ga je afleiding niet kunnen weerstaan.',
-        note: 'Je telefoon op stil zetten terwijl hij met het scherm omhoog naast je toetsenbord ligt helpt nauwelijks. Als je hem echt in je tas of een andere kamer legt, moet je eerst opstaan en dat is net genoeg frictie om het niet zomaar te doen.',
+        note: 'Je telefoon op stil zetten terwijl hij met het scherm omhoog naast je toetsenbord ligt helpt nauwelijks. Als je hem echt in je tas of in een andere kamer legt, moet je eerst opstaan en dat is net genoeg frictie om het niet zomaar te doen.',
         takeaways: [
           'Maak afleiding lastiger bereikbaar: leg je telefoon in je tas, in een andere kamer of buiten handbereik.',
           'Zet alle meldingen uit tijdens een werkblok zodat je niet steeds wisselt tussen verschillende taken.',
@@ -797,6 +801,12 @@
 
     const grid = document.getElementById('cards-grid');
 
+    function setAuraColor(hexColor) {
+      document.getElementById('auraStopTop').setAttribute('stop-color', hexColor);
+      document.getElementById('auraStopMid').setAttribute('stop-color', hexColor);
+      document.getElementById('auraStopBottom').setAttribute('stop-color', hexColor);
+    }
+
     function renderCards() {
       grid.innerHTML = '';
       principles.forEach(item => {
@@ -824,6 +834,7 @@
 
       const detailView = document.getElementById('detail-view');
       detailView.style.setProperty('--detail-accent', item.accent);
+      setAuraColor(item.accent);
 
       const banner = document.getElementById('detail-banner');
       const titleEl = document.getElementById('detail-title');
@@ -850,6 +861,7 @@
     }
 
     function showOverview() {
+      setAuraColor('#005aff');
       document.getElementById('detail-view').classList.remove('active');
       document.getElementById('principles-view').classList.add('active');
       window.scrollTo({ top: 0, behavior: 'smooth' });
