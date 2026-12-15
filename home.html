@@ -3,57 +3,88 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Deep Focus Workshop — Behaviour Design</title>
+  <title>Deep Focus Workshop - Behaviour Design</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #ffffff;
-      --surface: #fafafa;
-      --border: #e5e5e3;
-      --header-border: rgba(8, 7, 8, 0.08);
+      --bg: #eff0ea;
+      --surface: rgba(255, 255, 255, 0.32);
+      --surface-subtle: rgba(250, 249, 246, 0.45);
+      --border: #9e9b93;
+      --header-border: rgba(8, 7, 8, 0.12);
       --text: #080708;
-      --text-secondary: #1c1b1d;
-      --text-muted: #5c5a5f;
-      --pill-active-bg: #080708;
-      --pill-active-text: #ffffff;
+      --text-secondary: #1e1d20;
+      --text-muted: #555358;
       --accent-blue: #3772ff;
+      --accent-orange: #ff7b00;
       --accent-red: #df2935;
       --accent-yellow: #fdca40;
       --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       --font-mono: 'IBM Plex Mono', monospace;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       background-color: var(--bg);
       color: var(--text);
       font-family: var(--font-sans);
-      line-height: 1.6;
+      font-size: 16px;
+      line-height: 1.65;
       -webkit-font-smoothing: antialiased;
+      position: relative;
+      min-height: 100vh;
     }
 
-    /* Navigation */
+    /* Oranje halve ovalen op de achtergrond met zachte blur */
+    .aura-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .aura-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .aura-blur-veil {
+      position: absolute;
+      inset: 0;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      background: rgba(239, 240, 234, 0.24);
+    }
+
+    header,
+    main {
+      position: relative;
+      z-index: 1;
+    }
+
     header {
+      background: rgba(239, 240, 234, 0.65);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--header-border);
+    }
+
+    .header-inner {
       max-width: 1180px;
       margin: 0 auto;
-      padding: 28px 24px;
+      padding: 24px 28px;
       display: flex;
       justify-content: center;
       align-items: center;
-      border-bottom: 1px solid var(--header-border);
     }
 
     .nav-links {
       display: flex;
-      justify-content: center;
-      gap: 28px;
+      gap: 32px;
       font-family: var(--font-mono);
       font-size: 12px;
       letter-spacing: 0.08em;
@@ -64,135 +95,398 @@
     .nav-links a {
       text-decoration: none;
       color: inherit;
-      transition: color 0.2s, border-color 0.2s;
       padding-bottom: 4px;
       border-bottom: 1.5px solid transparent;
+      transition: color 0.2s, border-color 0.2s;
     }
 
-    .nav-links a:hover {
-      color: var(--text);
-    }
-
+    .nav-links a:hover { color: var(--text); }
     .nav-links a.active {
       color: var(--text);
       font-weight: 500;
-      border-bottom-color: var(--accent-blue);
+      border-bottom-color: var(--accent-orange);
     }
 
-    /* Main container */
     main {
       max-width: 1180px;
       margin: 0 auto;
-      padding: 48px 24px 96px;
+      padding: 44px 28px 96px;
     }
 
-    .workshop-home {
-      max-width: 780px;
-    }
-
-    .eyebrow {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--accent-blue);
-      font-weight: 500;
-      margin-bottom: 14px;
-      display: block;
-    }
-
-    .workshop-home h1 {
-      font-size: clamp(28px, 4vw, 42px);
-      font-weight: 600;
-      line-height: 1.22;
-      letter-spacing: -0.02em;
-      margin-bottom: 20px;
-      color: var(--text);
-    }
-
-    .workshop-home p.subtitle {
-      font-size: 17px;
-      color: var(--text-muted);
-      margin-bottom: 36px;
-      max-width: 640px;
-    }
-
-    .placeholder-box {
-      background: var(--surface);
-      border: 1.5px dotted #c9c7c1;
-      border-left: 3.5px solid var(--accent-yellow);
-      border-radius: 12px;
-      padding: 40px 32px;
+    .hero {
+      max-width: 760px;
       margin-bottom: 28px;
     }
 
-    .placeholder-box h2 {
-      font-size: 20px;
-      font-weight: 600;
-      margin-bottom: 8px;
+    h1 {
+      font-size: clamp(32px, 4.5vw, 46px);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+      margin-bottom: 14px;
+    }
+
+    .hero p {
+      font-size: 18px;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 32px;
+    }
+
+    .filter-btn {
+      background: rgba(255, 255, 255, 0.35);
+      border: 1.5px solid var(--border);
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 9px 15px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .filter-btn:hover {
+      color: var(--text);
+      border-color: var(--text);
+      background: rgba(255, 255, 255, 0.55);
+    }
+
+    .filter-btn.active {
+      background: var(--text);
+      border-color: var(--text);
+      color: #ffffff;
+      font-weight: 500;
+    }
+
+    .cases-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+      margin-bottom: 48px;
+    }
+
+    .case-card {
+      background: transparent;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+      transition: border-color 0.18s ease, background-color 0.18s ease;
+    }
+
+    .case-card:hover {
+      border-color: var(--text);
+      background: rgba(255, 255, 255, 0.25);
+    }
+
+    .case-card.hidden {
+      display: none;
+    }
+
+    .case-card h2 {
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      letter-spacing: -0.015em;
+    }
+
+    .case-card p {
+      font-size: 16px;
+      color: var(--text-secondary);
+      line-height: 1.68;
+    }
+
+    .reveal-btn {
+      align-self: flex-start;
+      background: rgba(255, 255, 255, 0.35);
+      border: 1.5px solid var(--border);
+      color: var(--text);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 9px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .reveal-btn:hover {
+      border-color: var(--text);
+      background: rgba(255, 255, 255, 0.65);
+    }
+
+    .match-box {
+      display: none;
+      margin-top: 12px;
+      background: transparent;
+      border: 1.5px solid var(--accent-orange);
+      border-left: 3.5px solid var(--accent-orange);
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-size: 15px;
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .match-box.open {
+      display: block;
+    }
+
+    .match-box strong {
+      display: block;
+      margin-bottom: 4px;
       color: var(--text);
     }
 
-    .placeholder-box p {
-      font-size: 15px;
-      color: var(--text-muted);
-      margin-bottom: 24px;
-      max-width: 560px;
-    }
-
-    .secondary-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--pill-active-bg);
-      color: var(--pill-active-text);
-      text-decoration: none;
-      font-family: var(--font-mono);
-      font-size: 12px;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      padding: 11px 18px;
-      border-radius: 6px;
-      transition: opacity 0.2s;
-    }
-
-    .secondary-btn:hover {
-      opacity: 0.85;
-    }
-
-    @media (max-width: 720px) {
-      .nav-links {
-        gap: 18px;
-        font-size: 11px;
-      }
-      .placeholder-box {
-        padding: 28px 22px;
-      }
+    @media (max-width: 820px) {
+      .cases-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
 
+  <div class="aura-bg" aria-hidden="true">
+    <svg class="aura-svg" viewBox="0 0 1440 900" preserveAspectRatio="none">
+      <defs>
+        <filter id="orangeSoftBlur" x="-25%" y="-25%" width="150%" height="150%">
+          <feGaussianBlur stdDeviation="42" />
+        </filter>
+        <linearGradient id="orangeHalfOvalGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#ff7b00" stop-opacity="0.12" />
+          <stop offset="55%" stop-color="#ff7b00" stop-opacity="0.38" />
+          <stop offset="100%" stop-color="#ff7b00" stop-opacity="0.48" />
+        </linearGradient>
+      </defs>
+
+      <path d="M 110 250 C 110 75, 1330 75, 1330 250 Z" fill="url(#orangeHalfOvalGrad)" filter="url(#orangeSoftBlur)" />
+      <path d="M 20 535 C 20 355, 1420 355, 1420 535 Z" fill="url(#orangeHalfOvalGrad)" filter="url(#orangeSoftBlur)" />
+      <path d="M 60 825 C 60 650, 1380 650, 1380 825 Z" fill="url(#orangeHalfOvalGrad)" filter="url(#orangeSoftBlur)" />
+    </svg>
+    <div class="aura-blur-veil"></div>
+  </div>
+
   <header>
-    <nav class="nav-links" aria-label="Hoofdnavigatie">
-      <a href="home.html" class="active">Workshop Tool</a>
-      <a href="principes.html">Principes</a>
-    </nav>
+    <div class="header-inner">
+      <nav class="nav-links" aria-label="Hoofdnavigatie">
+        <a href="home.html" class="active">Workshop</a>
+        <a href="principes.html">Principes</a>
+      </nav>
+    </div>
   </header>
 
   <main>
-    <section class="workshop-home">
-      <span class="eyebrow">Behaviour Design — Workshop</span>
-      <h1>Deep Focus Workshop</h1>
-      <p class="subtitle">Van theorie naar direct ervaren: stel jouw focusblok in, schakel afleiding uit en kom sneller in een flow state.</p>
+    <div class="hero">
+      <h1>Workshop casussen</h1>
+      <p>Herkenbare situaties uit de praktijk. Kijk samen welke principes helpen om een rommelige workflow om te buigen naar deep work en of flowstate.</p>
+    </div>
 
-      <div class="placeholder-box">
-        <h2>Workshop-onderdeel komt hier</h2>
-        <p>Deze ruimte is gereserveerd voor de interactieve workshop-tool. Ondertussen kun je alle 6 achterliggende principes en takeaways bekijken op de principes-pagina.</p>
-        <a href="principes.html" class="secondary-btn">Bekijk de 6 principes →</a>
-      </div>
-    </section>
+    <div class="filter-bar" role="group" aria-label="Filter casussen">
+      <button class="filter-btn active" onclick="filterCases('all', this)">Alle 12 casussen</button>
+      <button class="filter-btn" onclick="filterCases('afleiding', this)">Afleiding en meldingen</button>
+      <button class="filter-btn" onclick="filterCases('starten', this)">Starten en uitstellen</button>
+      <button class="filter-btn" onclick="filterCases('ritme', this)">Ritme en motivatie</button>
+    </div>
+
+    <div class="cases-grid">
+      <article class="case-card" data-group="afleiding">
+        <div>
+          <h2>Te veel tabbladen en Snap tussendoor</h2>
+          <p>Sanne gaat zitten om aan haar ontwerp te werken. Haar telefoon ligt op tafel, meldingen staan aan en om de paar minuten opent ze Snapchat of een nieuw tabblad om even te kijken wat er speelt. Na anderhalf uur is ze moe, maar met haar ontwerp is ze amper verder gekomen.</p>
+        </div>
+        <div>
+          <button class="reveal-btn" onclick="toggleMatch('m1', this)">Toon passende principes</button>
+          <div class="match-box" id="m1">
+            <strong>Zero Distraction &amp; Frictie &amp; Het 60-90 Min Deep Block</strong>
+            Door haar telefoon in haar tas te doen, meldingen uit te zetten en een vast blok van 60-90 minuten te kiezen stopt het constante schakelen dat telkens veel hersteltijd kost.
+          </div>
+        </div>
+      </article>
+
+      <article class="case-card" data-group="starten">
+        <div>
+          <h2>Geen idee waar ik moet beginnen</h2>
+          <p>Mark moet een onderzoeksverslag schrijven. Omdat het onderwerp breed en vaag voelt, weet hij niet waar hij moet beginnen. Hij opent steeds nieuwe artikelen en YouTube-video's om zich in te lezen, maar heeft na een uur nog geen enkele zin geschreven.</p>
+        </div>
+        <div>
+          <button class="reveal-btn" onclick="toggleMatch('m2', this)">Toon passende principes</button>
+          <div class="match-box" id="m2">
+            <strong>Clear Proximal Goals &amp; Challenge vs. Skill</strong>
+            Door het verslag op te knippen in een concreet doel voor de komende 20 minuten, zoals alleen drie tussenkopjes uitschrijven, verdwijnt de blokkade en ziet hij meteen voortgang.
+          </div>
+        </div>
+      </article>
+
+      <article class="case-card" data-group="ritme">
+        <div>
+          <h2>Even snel TikTok als het stroef loopt</h2>
+          <p>Noah ziet een groepsverslag als een verplicht vinkje dat gewoon moet gebeuren. Zodra hij even moet nadenken over een lastige alinea, pakt hij automatisch TikTok om zijn hoofd leeg te maken en blijft hij daar hangen.</p>
+        </div>
+        <div>
+          <button class="reveal-btn" onclick="toggleMatch('m3', this)">Toon passende principes</button>
+          <div class="match-box" id="m3">
+            <strong>Meaning Quotient (MQ) &amp; Embrace Boredom</strong>
+            Door de opdracht te koppelen aan iets waar hij zelf iets aan heeft, zoals zijn portfolio of een vaardigheid, en te oefenen met even niet scrollen bij weerstand, blijft zijn aandacht erbij.
+          </div>
+        </div>
+      </article>
+
+      <article class="case-card" data-group="ritme starten">
+        <div>
+          <h2>Saaie klusjes steeds vooruitschuiven</h2>
+          <p>Lisa heeft een lijstje met simpele, herhalende taken zoals bestanden hernoemen, mailtjes beantwoorden en exports klaarzetten. Omdat het saai is en makkelijk voelt, schuift ze het steeds voor zich uit tot tussen andere afspraken in, waardoor het blijft liggen.</p>
+        </div>
+        <div>
+          <button class="reveal-btn" onclick="toggleMatch('m4', this)">Toon passende principes</button>
+          <div class="match-box" id="m4">
+            <strong>Challenge vs. Skill &amp; Het 60-90 Min Deep Block</strong>
+            Door een strakke tijdslimiet op de saaie taken te zetten, zoals alles afronden in 30 minuten, wordt het weer een uitdaging en door het te bundelen in een blok van 60-90 minuten raakt ze niet afgeleid.
+          </div>
+        </div>
+      </article>
+
+      <article class="case-card" data-group="starten ritme">
+        <div>
+          <h2>De perfectionist</h2>
+          <p>Tessa is al twee uur bezig met het uitlijnen van een paar kaarten in Figma en het perfectioneren van een openingszin. Omdat ze het meteen tot in de puntjes wil hebben, loopt ze vast op kleine details en komt ze niet toe aan de rest van haar opdracht.</p>
+        </div>
+        <div>
+          <button class="reveal-btn" onclick="toggleMatch('m5', this)">Toon passende principes</button>
+          <div class="match-box" id="m5">
+            <strong>Clear Proximal Goals &amp; Challenge vs. Skill</strong>
+            Een duidelijke tijdsgrens voor een eerste ruwe versie helpt om eerst door te pakken en later pas bij te verbeteren, met snelle feedback op het geheel in plaats van eindeloos verbeteren.
+          </div>
+        </div>
+      </article>
+
+      <article class="case-card" data-group="afleiding">
+        <div>
+          <h2>Meteen reageren op appjes en Teams</h2>
+          <p>Daan wil aan zijn project werken, maar zodra Teams aanstaat of er een bericht in de groepsapp of op Instagram binnenkomt, reageert hij meteen. Zo vliegt de ochtend voorbij aan losse reacties en merkt hij pas aan het eind van de dag dat zijn eigen werk nauwelijks is opgeschoten.</p>
+        </div>
+        <div>
+          <button class="reveal-btn" onclick="toggleMatch('m6', this)">Toon passende principes</button>
+          <div class="match-box" id="m6">
+            <strong>Zero Distraction &amp; Frictie &amp; Het 60-90 Min Deep Block</strong>
+            Door meldingen tijdens een afgesproken werkblok van 60-90 minuten uit te zetten en vaste checkmomenten te plannen krijgt hij de rust om echt een onderdeel af te maken.
+          </div>
+        </div>
+      </article>
+
+      <article class="case-card" data-group="afleiding starten">
+        <div>
+          <h2>Verdwalen in links en bronnen</h2>
+          <p>Joris zoekt een paar voorbeelden voor zijn opdracht, klikt door van artikel naar artikel en belandt via een linkje op een heel ander onderwerp. Een uur later weet hij niet meer precies wat hij eigenlijk zocht en is hij nog niet begonnen met uitwerken.</p>
+        </div>
+        <div>
+          <button class="reveal-btn" onclick="toggleMatch('m7', this)">Toon passende principes</button>
+          <div class="match-box" id="m7">
+            <strong>Clear Proximal Goals &amp; Zero Distraction &amp; Frictie</strong>
+            Met een scherpe vraag vooraf en een limiet van bijvoorbeeld drie bronnen voordat je gaat maken, voorkom je dat onderzoek een eindeloze afleiding wordt.
+          </div>
+        </div>
+      </article>
+
+      <article class="case-card" data-group="ritme">
+        <div>
+          <h2>Avondwerk zonder eindtijd</h2>
+          <p>Nina komt overdag moeilijk op gang en besluit het 's avonds in te halen. Omdat er geen vaste eindtijd is en ze al moe is, blijft ze tot laat half aan het werk zonder echt vooruit te komen en zonder echte rust.</p>
+        </div>
+        <div>
+          <button class="reveal-btn" onclick="toggleMatch('m8', this)">Toon passende principes</button>
+          <div class="match-box" id="m8">
+            <strong>Het 60-90 Min Deep Block &amp; Meaning Quotient</strong>
+            Een concreet blok van 60-90 minuten met een duidelijke eindtijd en een heldere reden waarom dit blok nu telt zorgt voor meer focus in kortere tijd, met een echt eindpunt daarna.
+          </div>
+        </div>
+      </article>
+
+      <article class="case-card" data-group="afleiding ritme">
+        <div>
+          <h2>Steeds het scherm ontgrendelen bij wachten</h2>
+          <p>Bram zet een export of render klaar en pakt in die paar seconden wachttijd direct zijn telefoon. Voor hij het weet zit hij op Reddit of YouTube Shorts en vergeet hij om meteen verder te gaan zodra het scherm klaar is.</p>
+        </div>
+        <div>
+          <button class="reveal-btn" onclick="toggleMatch('m9', this)">Toon passende principes</button>
+          <div class="match-box" id="m9">
+            <strong>Embrace Boredom &amp; Zero Distraction &amp; Frictie</strong>
+            Door korte wachttijden bewust rustig te houden en je telefoon buiten handbereik te leggen, blijf je makkelijker in het ritme van je werkblok.
+          </div>
+        </div>
+      </article>
+
+      <article class="case-card" data-group="starten">
+        <div>
+          <h2>Alles voor me uitschuiven tot de deadline</h2>
+          <p>Lotte heeft nog twee weken voor een opdracht en denkt steeds dat ze genoeg tijd heeft. Omdat ze pas op het laatste moment begint, raakt ze onder tijdsdruk en wordt het haastwerk in plaats van een rustig opgebouwd resultaat.</p>
+        </div>
+        <div>
+          <button class="reveal-btn" onclick="toggleMatch('m10', this)">Toon passende principes</button>
+          <div class="match-box" id="m10">
+            <strong>Clear Proximal Goals &amp; Het 60-90 Min Deep Block</strong>
+            Met kleine wekelijkse of dagelijkse deeldoelen en een paar blokken van 60-90 minuten per week bouw je rustig op zonder stress.
+          </div>
+        </div>
+      </article>
+
+      <article class="case-card" data-group="ritme">
+        <div>
+          <h2>Geen idee waarom ik dit eigenlijk doe</h2>
+          <p>Koen zit aan een theoretisch onderdeel dat hem op papier weinig zegt. Omdat het voelt als een losse schoolopdracht zonder nut, dwaalt zijn hoofd steeds af en heeft hij geen zin om door te zetten.</p>
+        </div>
+        <div>
+          <button class="reveal-btn" onclick="toggleMatch('m11', this)">Toon passende principes</button>
+          <div class="match-box" id="m11">
+            <strong>Meaning Quotient &amp; Clear Proximal Goals</strong>
+            Als je een eigen betekenis koppelt, bijvoorbeeld hoe dit helpt bij je afstuderen of eigen projecten, en een kort concreet doel zet, komt er natuurlijk veel meer motivatie voor de opdracht.
+          </div>
+        </div>
+      </article>
+
+      <article class="case-card" data-group="afleiding starten">
+        <div>
+          <h2>Muziek en video's zoeken voor ik start</h2>
+          <p>Rens wil geconcentreerd gaan werken, maar begint met het zoeken naar de juiste playlist of podcast. Na twintig minuten wisselen van nummers en podcasts is de energie om te starten al half weggezakt.</p>
+        </div>
+        <div>
+          <button class="reveal-btn" onclick="toggleMatch('m12', this)">Toon passende principes</button>
+          <div class="match-box" id="m12">
+            <strong>Het 60-90 Min Deep Block &amp; Zero Distraction &amp; Frictie</strong>
+            Een vast startritueel dat al klaarstaat, zoals een vaste playlist aanzetten en meteen de timer starten, voorkomt dat de voorbereiding zelf een afleiding wordt.
+          </div>
+        </div>
+      </article>
+    </div>
   </main>
 
+  <script>
+    function toggleMatch(id, btn) {
+      const box = document.getElementById(id);
+      const isOpen = box.classList.toggle('open');
+      btn.textContent = isOpen ? 'Verberg principes' : 'Toon passende principes';
+    }
+
+    function filterCases(group, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      document.querySelectorAll('.case-card').forEach(card => {
+        const groups = card.getAttribute('data-group').split(' ');
+        const show = group === 'all' || groups.includes(group);
+        card.classList.toggle('hidden', !show);
+      });
+    }
+  </script>
 </body>
 </html>

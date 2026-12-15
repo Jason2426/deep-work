@@ -9,22 +9,23 @@
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #f4f3ef;
-      --surface: #ffffff;
-      --surface-subtle: #faf9f6;
-      --border: #d8d5cd;
+      --bg: #eff0ea;
+      --surface: rgba(255, 255, 255, 0.36);
+      --surface-subtle: rgba(255, 255, 255, 0.24);
+      --border: #9e9b93;
       --border-strong: #9e9b93;
-      --header-border: rgba(8, 7, 8, 0.1);
+      --header-border: rgba(8, 7, 8, 0.12);
       --text: #080708;
       --text-secondary: #1e1d20;
       --text-muted: #555358;
-      --callout-bg: #ffffff;
-      --callout-border: #c9d8ff;
+      --callout-bg: rgba(255, 255, 255, 0.42);
+      --callout-border: #005aff;
       --callout-text: #080708;
-      --callout-icon: #3772ff;
-      --accent-blue: #3772ff;
-      --accent-red: #df2935;
-      --accent-yellow: #fdca40;
+      --callout-icon: #005aff;
+      --accent-blue: #005aff;
+      --accent-orange: #ff7b00;
+      --accent-green: #48d456;
+      --accent-lilac: #9381ff;
       --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       --font-mono: 'IBM Plex Mono', monospace;
     }
@@ -42,11 +43,43 @@
       font-size: 18px;
       line-height: 1.72;
       -webkit-font-smoothing: antialiased;
+      position: relative;
+      min-height: 100vh;
+    }
+
+    /* Blauwe halve ovalen op de achtergrond met zachte blur */
+    .aura-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .aura-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .aura-blur-veil {
+      position: absolute;
+      inset: 0;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      background: rgba(239, 240, 234, 0.26);
+    }
+
+    header,
+    main {
+      position: relative;
+      z-index: 1;
     }
 
     /* Navigation */
     header {
-      background: var(--bg);
+      background: rgba(239, 240, 234, 0.65);
+      backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--header-border);
     }
 
@@ -111,8 +144,28 @@
     }
 
     .hero {
+      max-width: 760px;
+      margin-bottom: 34px;
+    }
+
+    .hero h1 {
+      font-size: clamp(32px, 4.5vw, 46px);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+      margin-bottom: 14px;
+      color: var(--text);
+    }
+
+    .hero p {
+      font-size: 18px;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+
+    .footer-callout {
       max-width: 800px;
-      margin-bottom: 40px;
+      margin-top: 44px;
     }
 
     .callout {
@@ -120,9 +173,10 @@
       align-items: flex-start;
       gap: 14px;
       background: var(--callout-bg);
-      border: 1.5px solid var(--callout-border);
+      backdrop-filter: blur(6px);
+      border: 1.5px solid var(--border);
       border-left: 4px solid var(--accent-blue);
-      border-radius: 10px;
+      border-radius: 12px;
       padding: 18px 22px;
       font-size: 16px;
       line-height: 1.65;
@@ -135,7 +189,7 @@
       margin-top: 4px;
     }
 
-    /* Grotere kaarten zoals Laws of UX */
+    /* Kaarten in dezelfde transparante outline-stijl als home */
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(370px, 1fr));
@@ -143,12 +197,12 @@
     }
 
     .card {
-      background: var(--surface);
+      background: transparent;
       border: 1.5px solid var(--border);
       border-radius: 14px;
       overflow: hidden;
       cursor: pointer;
-      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+      transition: transform 0.22s ease, border-color 0.22s ease, background-color 0.22s ease, box-shadow 0.22s ease;
       display: flex;
       flex-direction: column;
     }
@@ -156,11 +210,12 @@
     .card:hover {
       transform: translateY(-4px);
       border-color: var(--card-accent, var(--text));
-      box-shadow: 0 14px 28px color-mix(in srgb, var(--card-accent, #080708) 18%, transparent);
+      background: rgba(255, 255, 255, 0.25);
+      box-shadow: 0 14px 28px color-mix(in srgb, var(--card-accent, #080708) 14%, transparent);
     }
 
     .card-visual {
-      height: 265px;
+      height: 255px;
       display: grid;
       place-items: center;
       padding: 28px;
@@ -188,8 +243,8 @@
 
     .card-tag::before {
       content: "";
-      width: 6px;
-      height: 6px;
+      width: 7px;
+      height: 7px;
       border-radius: 50%;
       background: var(--card-accent, var(--accent-blue));
       flex-shrink: 0;
@@ -206,7 +261,7 @@
 
     .card-desc {
       font-size: 16.5px;
-      color: var(--text-muted);
+      color: var(--text-secondary);
       line-height: 1.65;
     }
 
@@ -227,9 +282,9 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      background: #ffffff;
+      background: rgba(255, 255, 255, 0.92);
       color: #080708;
-      border: none;
+      border: 1.5px solid rgba(8, 7, 8, 0.14);
       font-family: var(--font-mono);
       font-size: 12px;
       font-weight: 500;
@@ -239,13 +294,13 @@
       border-radius: 8px;
       cursor: pointer;
       margin-bottom: 40px;
-      box-shadow: 0 2px 8px rgba(8, 7, 8, 0.08);
+      box-shadow: 0 2px 8px rgba(8, 7, 8, 0.06);
       transition: transform 0.18s ease, opacity 0.18s ease;
     }
 
     .back-btn:hover {
       transform: translateX(-2px);
-      opacity: 0.94;
+      opacity: 0.95;
     }
 
     .detail-banner-grid {
@@ -283,24 +338,24 @@
     }
 
     .note-box {
-      background: #fff4c2;
-      border: 1.5px solid #e5b833;
-      border-left: 4px solid #c99608;
+      background: rgba(255, 255, 255, 0.48);
+      backdrop-filter: blur(6px);
+      border: 1.5px solid var(--detail-accent, var(--accent-blue));
+      border-left: 4px solid var(--detail-accent, var(--accent-blue));
       border-radius: 12px;
       margin-bottom: 60px;
-      box-shadow: 0 2px 10px rgba(8, 7, 8, 0.03);
     }
 
     .note-header {
       padding: 12px 24px;
-      border-bottom: 1.5px solid rgba(138, 102, 4, 0.2);
+      border-bottom: 1.5px solid color-mix(in srgb, var(--detail-accent, #005aff) 25%, transparent);
       font-family: var(--font-mono);
       font-size: 12px;
       font-weight: 500;
       letter-spacing: 0.1em;
       text-transform: uppercase;
-      color: #4a3700;
-      background: rgba(253, 202, 64, 0.35);
+      color: var(--text);
+      background: color-mix(in srgb, var(--detail-accent, #005aff) 12%, transparent);
       border-radius: 10px 10px 0 0;
     }
 
@@ -308,7 +363,7 @@
       padding: 22px 24px;
       font-size: 18.5px;
       font-weight: 400;
-      color: #080708;
+      color: var(--text);
       line-height: 1.72;
     }
 
@@ -340,15 +395,16 @@
     }
 
     .takeaway-item {
-      border: 1.5px dotted #9b978d;
+      border: 1.5px solid var(--border);
       border-radius: 12px;
       padding: 22px 24px;
-      background: var(--surface);
-      transition: border-color 0.2s ease, transform 0.2s ease;
+      background: rgba(255, 255, 255, 0.35);
+      transition: border-color 0.2s ease, transform 0.2s ease, background-color 0.2s ease;
     }
 
     .takeaway-item:hover {
-      border-color: var(--accent-blue);
+      border-color: var(--detail-accent, var(--accent-blue));
+      background: rgba(255, 255, 255, 0.55);
       transform: translateX(2px);
     }
 
@@ -372,17 +428,17 @@
       border: 1.5px solid var(--border);
       border-radius: 12px;
       padding: 24px 26px;
-      background: var(--surface);
+      background: rgba(255, 255, 255, 0.34);
     }
 
     .ba-card.before {
       border-left: 4px solid #9e9b93;
-      background: var(--surface-subtle);
     }
 
     .ba-card.after {
-      border-left: 4px solid var(--accent-blue);
-      background: #ffffff;
+      border-color: var(--detail-accent, var(--accent-blue));
+      border-left: 4px solid var(--detail-accent, var(--accent-blue));
+      background: rgba(255, 255, 255, 0.55);
     }
 
     .ba-label {
@@ -400,7 +456,7 @@
     }
 
     .ba-card.after .ba-label {
-      color: var(--accent-blue);
+      color: var(--text);
     }
 
     .ba-card p {
@@ -410,7 +466,7 @@
     }
 
     .origins-box {
-      background: var(--surface);
+      background: rgba(255, 255, 255, 0.38);
       border: 1.5px solid var(--border);
       border-radius: 12px;
       padding: 26px 28px;
@@ -474,10 +530,30 @@
 </head>
 <body>
 
+  <div class="aura-bg" aria-hidden="true">
+    <svg class="aura-svg" viewBox="0 0 1440 900" preserveAspectRatio="none">
+      <defs>
+        <filter id="blueSoftBlur" x="-25%" y="-25%" width="150%" height="150%">
+          <feGaussianBlur stdDeviation="42" />
+        </filter>
+        <linearGradient id="blueHalfOvalGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#005aff" stop-opacity="0.10" />
+          <stop offset="55%" stop-color="#005aff" stop-opacity="0.32" />
+          <stop offset="100%" stop-color="#005aff" stop-opacity="0.42" />
+        </linearGradient>
+      </defs>
+
+      <path d="M 110 250 C 110 75, 1330 75, 1330 250 Z" fill="url(#blueHalfOvalGrad)" filter="url(#blueSoftBlur)" />
+      <path d="M 20 535 C 20 355, 1420 355, 1420 535 Z" fill="url(#blueHalfOvalGrad)" filter="url(#blueSoftBlur)" />
+      <path d="M 60 825 C 60 650, 1380 650, 1380 825 Z" fill="url(#blueHalfOvalGrad)" filter="url(#blueSoftBlur)" />
+    </svg>
+    <div class="aura-blur-veil"></div>
+  </div>
+
   <header>
     <div class="header-inner">
       <nav class="nav-links" aria-label="Hoofdnavigatie">
-        <a href="home.html">Workshop Tool</a>
+        <a href="home.html">Workshop</a>
         <a href="principes.html" class="active">Principes</a>
       </nav>
     </div>
@@ -488,6 +564,13 @@
     <section id="principles-view" class="view active">
       <div class="overview-container">
         <div class="hero">
+          <h1>Principes voor focus & flow</h1>
+          <p>Afkomstig uit gedragsonderzoek, boeken en artikelen over deep work en flowstate. Bekijk de principes, klik door voor voorbeelden uit de praktijk en de bronnen.</p>
+        </div>
+
+        <div class="grid" id="cards-grid"></div>
+
+        <div class="footer-callout">
           <div class="callout">
             <svg class="callout-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>
@@ -497,8 +580,6 @@
             </div>
           </div>
         </div>
-
-        <div class="grid" id="cards-grid"></div>
       </div>
     </section>
 
@@ -558,12 +639,10 @@
         category: 'flow',
         tag: 'Flow State • Voorwaarde 1',
         title: 'Challenge vs. Skill',
-        color: '#4c7eff',
-        accent: '#3772ff',
+        color: '#005aff',
+        accent: '#005aff',
         bannerText: '#ffffff',
-        svgStroke: '#ffffff',
-        svgAccent: '#080708',
-        shortDesc: 'Flow ontstaat alleen wanneer een taak net moeilijk genoeg is om je scherp te houden, zonder dat hij je blokkeert.',
+        shortDesc: 'Flow ontstaat alleen wanneer een taak net moeilijk genoeg is om je scherp te houden, zonder dat het je blokkeert.',
         lead: 'Flow ontstaat alleen wanneer een uitdaging net genoeg van je vraagt om scherp te blijven: te makkelijk zorgt voor verveling, te vaag of te moeilijk zorgt voor uitstelgedrag.',
         note: 'Ken je dat gevoel dat je aan een taak moet beginnen, het of te saai vindt of meteen vastloopt, en binnen 10 seconden op je telefoon zit? Je hersenen zoeken dan gewoon een snelle makkelijke prikkel omdat de taak niet goed past bij wat je op het moment aankunt.',
         takeaways: [
@@ -579,7 +658,7 @@
                 <rect x="30" y="78" width="28" height="28" rx="6" fill="rgba(255,255,255,0.32)"/>
                 <rect x="86" y="24" width="28" height="28" rx="6" fill="rgba(255,255,255,0.32)"/>
                 <circle cx="72" cy="72" r="22" fill="#ffffff"/>
-                <path d="M65 72L70 77L80 67" stroke="#4c7eff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M65 72L70 77L80 67" stroke="#005aff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>`
       },
       {
@@ -587,11 +666,9 @@
         category: 'flow',
         tag: 'Flow State • Voorwaarde 2 & 3',
         title: 'Clear Proximal Goals',
-        color: '#e64953',
-        accent: '#df2935',
+        color: '#ff7b00',
+        accent: '#ff7b00',
         bannerText: '#ffffff',
-        svgStroke: '#ffffff',
-        svgAccent: '#080708',
         shortDesc: 'Vage doelen veroorzaken afleiding. Je brein heeft een concreet doel voor de komende 20 minuten en directe feedback nodig.',
         lead: 'Je brein raakt pas echt gefocust wanneer je precies weet wat je de komende 20 minuten gaat maken en direct ziet of het werkt.',
         note: 'Als je tegen jezelf zegt "ik ga vandaag aan een groot project werken", weet je hoofd niet waar het moet beginnen en ga je eerst vijf dingen checken. Zeg je "ik werk nu 20 minuten aan dit ene onderdeel en kijk daarna of het klopt", dan heb je meteen richting.',
@@ -614,11 +691,9 @@
         category: 'structuur',
         tag: 'HBR Methodiek • Time-Blocking',
         title: 'Het 60-90 Min Deep Block',
-        color: '#ffd45e',
-        accent: '#fdca40',
+        color: '#5be068',
+        accent: '#34b843',
         bannerText: '#080708',
-        svgStroke: '#080708',
-        svgAccent: '#ffd45e',
         shortDesc: 'Diepe focus ontstaat niet in losse kwartiertjes tussendoor. Isoleer een taak in een vast tijdblok met een startritueel.',
         lead: 'Flow en diep denkwerk ontstaan niet in losse kwartiertjes tussendoor, maar in vaste blokken van 60 tot 90 minuten met een vast begin en eindpunt.',
         note: 'Werken in losse kwartiertjes tussen appjes, mailtjes en andere taken door voelt druk, maar levert vaak weinig output op. Met een vast blok en een simpel startritueel (zoals water pakken en je timer aanzetten) geef je je hoofd een duidelijk signaal: nu gaan we echt aan de slag.',
@@ -636,7 +711,7 @@
                 <path d="M72 74L94 60" stroke="#080708" stroke-width="4.5" stroke-linecap="round"/>
                 <line x1="60" y1="22" x2="84" y2="22" stroke="#080708" stroke-width="4.5" stroke-linecap="round"/>
                 <line x1="72" y1="22" x2="72" y2="30" stroke="#080708" stroke-width="4.5" stroke-linecap="round"/>
-                <circle cx="72" cy="74" r="5" fill="#ffd45e" stroke="#080708" stroke-width="2.5"/>
+                <circle cx="72" cy="74" r="5" fill="#5be068" stroke="#080708" stroke-width="2.5"/>
               </svg>`
       },
       {
@@ -644,11 +719,9 @@
         category: 'afleiding',
         tag: 'HBR & Deep Work • Frictie',
         title: 'Zero-Distraction & Frictie',
-        color: '#28272a',
-        accent: '#080708',
+        color: '#9381ff',
+        accent: '#7c66ff',
         bannerText: '#ffffff',
-        svgStroke: '#ffffff',
-        svgAccent: '#28272a',
         shortDesc: 'Elke notificatie kost je brein ruim 20 minuten om weer op volle focus te komen. Alleen fysieke frictie werkt echt.',
         lead: 'Elke onderbreking kost je brein gemiddeld twintig minuten om weer op volle focus te komen; alleen op wilskracht ga je afleiding niet kunnen weerstaan.',
         note: 'Je telefoon op stil zetten terwijl hij met het scherm omhoog naast je toetsenbord ligt helpt nauwelijks. Als je hem echt in je tas of een andere kamer legt, moet je eerst opstaan en dat is net genoeg frictie om het niet zomaar te doen.',
@@ -661,8 +734,8 @@
         after: 'Je telefoon ligt in je tas of een andere kamer, meldingen staan uit en alleen het tablad waar je nu mee bezig bent staat open.',
         origins: 'Gebaseerd op het boek <em>Deep Work</em> van Cal Newport en inzichten over aandacht en werkblokken uit Harvard Business Review. Meer over waarom steeds wisselen van taak je focus sloopt lees je op <a href="https://calnewport.com/a-productivity-lesson-from-a-classic-arcade-game/" target="_blank" rel="noopener">Cal Newport</a> en <a href="https://www.simplypsychology.org/deep-work-for-beginners.html" target="_blank" rel="noopener">Simply Psychology</a>.',
         svg: `<svg width="160" height="160" viewBox="0 0 144 144" fill="none">
-                <rect x="46" y="28" width="52" height="88" rx="10" stroke="#ffffff" stroke-width="4" opacity="0.55"/>
-                <line x1="62" y1="102" x2="82" y2="102" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" opacity="0.55"/>
+                <rect x="46" y="28" width="52" height="88" rx="10" stroke="#ffffff" stroke-width="4" opacity="0.65"/>
+                <line x1="62" y1="102" x2="82" y2="102" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" opacity="0.65"/>
                 <line x1="34" y1="34" x2="110" y2="110" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
                 <line x1="110" y1="34" x2="34" y2="110" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
               </svg>`
@@ -672,11 +745,9 @@
         category: 'afleiding',
         tag: 'Cal Newport • Regel 2 & 3',
         title: 'Embrace Boredom',
-        color: '#6390ff',
-        accent: '#3772ff',
+        color: '#2b75ff',
+        accent: '#005aff',
         bannerText: '#ffffff',
-        svgStroke: '#ffffff',
-        svgAccent: '#6390ff',
         shortDesc: 'Als je bij elk wachtmoment naar je telefoon grijpt, train je je brein om niet meer zonder prikkels te kunnen.',
         lead: 'Concentratie werkt als een spier: als je bij elk klein moment van verveling meteen je telefoon pakt, verleer je het om langdurig te focussen.',
         note: 'In de rij bij de supermarkt, in de trein of tijdens het wachten op een reactie pakken we bijna automatisch ons scherm. Als je dat steeds doet, wordt even niets doen ongemakkelijk en haak je tijdens lastig werk ook sneller af.',
@@ -689,8 +760,8 @@
         after: 'Je laat af en toe een rustig moment gewoon even zijn en pakt bewust pas op vaste tijden je telefoon of sociale apps.',
         origins: 'Uit het boek <em>Deep Work</em> van Cal Newport over het trainen van je aandacht en bewust omgaan met schermtijd en afleiding. Een overzicht van deze principes staat op <a href="https://www.simplypsychology.org/deep-work-for-beginners.html" target="_blank" rel="noopener">Simply Psychology</a> en <a href="https://calnewport.com/a-productivity-lesson-from-a-classic-arcade-game/" target="_blank" rel="noopener">Cal Newport</a>.',
         svg: `<svg width="160" height="160" viewBox="0 0 144 144" fill="none">
-                <path d="M24 84C36 74 48 74 60 84C72 94 84 94 96 84C105 76 113 76 120 82" stroke="rgba(255,255,255,0.45)" stroke-width="3.5" stroke-linecap="round"/>
-                <path d="M24 102C36 92 48 92 60 102C72 112 84 112 96 102C105 94 113 94 120 100" stroke="rgba(255,255,255,0.28)" stroke-width="3.5" stroke-linecap="round"/>
+                <path d="M24 84C36 74 48 74 60 84C72 94 84 94 96 84C105 76 113 76 120 82" stroke="rgba(255,255,255,0.48)" stroke-width="3.5" stroke-linecap="round"/>
+                <path d="M24 102C36 92 48 92 60 102C72 112 84 112 96 102C105 94 113 94 120 100" stroke="rgba(255,255,255,0.3)" stroke-width="3.5" stroke-linecap="round"/>
                 <circle cx="72" cy="48" r="18" stroke="#ffffff" stroke-width="4"/>
                 <line x1="65" y1="46" x2="69" y2="46" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
                 <line x1="75" y1="46" x2="79" y2="46" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
@@ -702,11 +773,9 @@
         category: 'flow',
         tag: 'McKinsey • Motivatie & Eigenaarschap',
         title: 'Meaning Quotient (MQ)',
-        color: '#f0545e',
-        accent: '#df2935',
-        bannerText: '#ffffff',
-        svgStroke: '#ffffff',
-        svgAccent: '#f0545e',
+        color: '#ff922b',
+        accent: '#ff7b00',
+        bannerText: '#080708',
         shortDesc: 'Wie ergens zelf eigenaarschap over voelt en het nut ziet, werkt tot vijf keer productiever.',
         lead: 'Wanneer een taak voelt als een verplicht nummertje lekt je energie weg naar afleiding; zodra je er zelf eigenaarschap en nut in ziet, schiet je focus omhoog.',
         note: 'Als je iets alleen doet omdat het "moet", voelt het als een zwaar lijstje afvinken. Koppel je het aan iets waar jij zelf beter van wordt of kies je zelf hoe je het aanpakt, dan houd je het veel makkelijker vol.',
@@ -719,9 +788,9 @@
         after: 'Je koppelt de taak aan een eigen doel of vaardigheid en kiest zelf je eerste aanpak zodat je er echt achter staat.',
         origins: 'Gebaseerd op het onderzoek van McKinsey over waarom zingeving en zelf invloed hebben op je werk de focus en output flink verhogen. Lees het volledige artikel <a href="https://www.mckinsey.com/capabilities/people-and-organization/our-insights/increasing-the-meaning-quotient-of-work" target="_blank" rel="noopener">Increasing the meaning quotient of work (McKinsey)</a>.',
         svg: `<svg width="160" height="160" viewBox="0 0 144 144" fill="none">
-                <circle cx="72" cy="72" r="44" stroke="#ffffff" stroke-width="4"/>
-                <polygon points="72,38 82,64 106,72 82,80 72,106 62,80 38,72 62,64" fill="#ffffff"/>
-                <circle cx="72" cy="72" r="5" fill="#f0545e"/>
+                <circle cx="72" cy="72" r="44" stroke="#080708" stroke-width="4"/>
+                <polygon points="72,38 82,64 106,72 82,80 72,106 62,80 38,72 62,64" fill="#080708"/>
+                <circle cx="72" cy="72" r="5" fill="#ff922b"/>
               </svg>`
       }
     ];
@@ -753,6 +822,9 @@
       const item = principles.find(p => p.id === id);
       if (!item) return;
 
+      const detailView = document.getElementById('detail-view');
+      detailView.style.setProperty('--detail-accent', item.accent);
+
       const banner = document.getElementById('detail-banner');
       const titleEl = document.getElementById('detail-title');
       banner.style.backgroundColor = item.color;
@@ -773,7 +845,7 @@
       `).join('');
 
       document.getElementById('principles-view').classList.remove('active');
-      document.getElementById('detail-view').classList.add('active');
+      detailView.classList.add('active');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
